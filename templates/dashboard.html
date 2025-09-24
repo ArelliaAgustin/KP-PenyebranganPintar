@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Penyebrangan Pintar{% endblock %}
+
+{% block content %}
+
+<!-- ========== DASHBOARD PAGE ========== -->
+<div id="dashboardPage" style="display: block;">
+    <main class="main-content">
+
+        <!-- Top Cards -->
+         <!-- Top 3 Cards (4-col each) -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Jumlah penyebrangan hari ini</span>
+                    <div class="stat-icon blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stat-value" id="todayCrossings">115 Orang</div>
+                <!-- <div class="stat-description">Total penyebrangan hari ini</div> -->
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Waktu rata-rata penyebrangan</span>
+                    <div class="stat-icon green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stat-value" id="avgDuration">32 Detik</div>
+                <!-- <div class="stat-description">Waktu rata-rata penyeberangan</div> -->
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Jam sibuk</span>
+                    <div class="stat-icon orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stat-value" id="peakHour">12:00-13:00</div>
+                <!-- <div class="stat-description">Jam dengan penyeberangan terbanyak</div> -->
+            </div>
+        </div>     
+        <!-- Middle Section: Live Cam (6), Status (4), Weather (2) -->
+        <div class="main-dashboard-layout">
+            <!-- Live Camera Section (6-col) -->
+            <div class="live-cam-section">
+                <h2 class="section-title">
+                    <span class="live-indicator"></span>
+                    Live Kamera Penyebrangan {{ lokasi }}
+                </h2>
+                <div class="cam-content">
+                    <div class="cam-container">
+                        {% if kamera == 'CAM1' %}
+                            <iframe src="http://192.168.203.160:8888/pedestrian/cam1" allow="autoplay; fullscreen"></iframe>
+                        {% elif kamera == 'CAM2' %}
+                            <iframe src="http://192.168.203.160:8888/pedestrian/cam2" allow="autoplay; fullscreen"></iframe>
+                        {% elif kamera == 'CAM3' %}
+                            <iframe src="http://192.168.203.160:8888/pedestrian/cam3" allow="autoplay; fullscreen"></iframe>
+                        {% elif kamera == 'CAM4' %}
+                            <iframe src="http://192.168.203.160:8888/pedestrian/cam4" allow="autoplay; fullscreen"></iframe>
+                        {% else %}
+                            <p>Kamera tidak ditemukan</p>
+                        {% endif %}
+                        <div class="cam-overlay">LIVE</div>
+                    </div>
+                    
+                    <div class="cam-info-section">
+                        <!-- <div class="cam-location">
+                            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            Metro Indah Mall
+                        </div>
+                        <div class="text-sm text-gray-500">Cam id: 1</div> -->
+                        <div class="cam-buttons">
+                          <!-- Bungkus tombol lokasi -->
+                          <div class="button-wrapper">
+                              <div class="dropdown-container" id="locationDropdown">
+                                  <button class="cam-button" onclick="toggleDropdown(event)">
+                                      <b>Lokasi Lainnya</b>
+                                      <svg style="margin-left: 8px" width="16" height="16" viewBox="0 0 24 24"
+                                          fill="none" stroke="currentColor" stroke-width="2"
+                                          stroke-linecap="round" stroke-linejoin="round">
+                                          <polyline points="6 9 12 15 18 9"></polyline>
+                                      </svg>
+                                  </button>
+                                  <div class="dropdown-content">
+                                      <a href="\index">Halaman Utama</a>
+                                      <a href="{{ url_for('dashboard', lokasi='Metro Indah Mall') }}">Camera 1: Metro Indah Mall</a>
+                                      <a href="{{ url_for('dashboard', lokasi='Braga') }}">Camera 2: Braga</a>
+                                      <a href="{{ url_for('dashboard', lokasi='Kawaluyaan') }}">Camera 3: Kawaluyaan</a>
+                                      <a href="{{ url_for('dashboard', lokasi='Dago') }}">Camera 4: Dago</a>
+                                  </div>
+                              </div>
+                          </div>
+
+                          <!-- Bungkus tombol riwayat -->
+                          <div class="button-wrapper">
+                              <a href="{{ url_for('rekap', lokasi=lokasi) }}" class="cam-history-button">
+                                  Riwayat Penyebrangan
+                              </a>
+                          </div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Saat Ini Section (4-col) -->
+            <div class="status-panel">
+                <h2 class="section-title">Status Saat Ini</h2>
+                <div class="traffic-light-container">
+                    <div class="traffic-light">
+                        <div class="light red-light active" id="redLight"></div>
+                        <div class="light green-light" id="greenLight"></div>
+                    </div>
+                    <!-- Tombol di samping traffic light -->
+                    <div class="traffic-buttons">
+                            <button class="btn-manual red" onclick="setManualLight('red',this)">Manual Merah</button>
+                            <button class="btn-manual green" onclick="setManualLight('green',this)">Manual Hijau</button>
+                            <!-- <button class="btn-manual auto" onclick="setAutoMode()">Auto Mode</button> -->
+                    </div>
+                 </div>
+                <div class="traffic-status" id="trafficStatus" style="color: var(--danger-color);">Merah</div>
+                               
+                <div class="status-item">
+                    <span class="status-label">Status Penyebrangan</span>
+                    <span class="status-value" id="lightStatus">Jalan</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Jumlah Penyebrangan</span>
+                    <span class="status-value" id="peopleCount">10</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Durasi Penyebrangan</span>
+                    <span class="status-value" id="waitTime">16 s</span>
+                </div>
+            </div>
+
+            <!-- Weather Cards Section (2-col) -->
+            <div class="weather-cards-container">
+                <div class="env-card">
+                    <div class="env-header">
+                        <span class="env-title">Kondisi cuaca</span>
+                        <div class="env-icon weather">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h.79a4.5 4.5 0 1 1 0 9Z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="env-value" id="weatherCondition">{{weather['weather_desc']}}</div>
+                    <!-- <div class="env-description">Kondisi cuaca saat ini</div> -->
+                </div>
+
+                <div class="env-card">
+                    <div class="env-header">
+                        <span class="env-title">Suhu udara</span>
+                        <div class="env-icon temp">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="env-value" id="temperature">{{weather['temperature']}}°C</div>
+                    <!-- <div class="env-description">Suhu udara real-time</div> -->
+                </div>
+
+                <div class="env-card">
+                    <div class="env-header">
+                        <span class="env-title">Kelembaban</span>
+                        <div class="env-icon humidity">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="env-value" id="humidity">{{weather['humidity']}}%</div>
+                    <!-- <div class="env-description">Kelembaban udara saat ini</div> -->
+                </div>
+
+                <div class="env-card">
+                    <div class="env-header">
+                        <span class="env-title">Kecepatan angin</span>
+                        <div class="env-icon wind">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+                                <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+                                <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="env-value" id="windSpeed">{{weather['windspeed']}} km/jam</div>
+                    <!-- <div class="env-description">Kecepatan angin real-time</div> -->
+                </div>
+            </div>
+           <div class="live-rekap-section">
+  <h2 class="rekap-title">
+    Rekap Harian - {{ lokasi }}
+    <span class="rekap-date">({{ today }})</span>
+  </h2>
+  <input type="hidden" id="lokasiHarian" value="{{ lokasi }}">
+
+  <div class="rekap-content">
+    <!-- Chart -->
+    <section class="chart-section">
+      <canvas id="harianChart"></canvas>
+    </section>
+
+    <!-- Tabel -->
+    <section class="table-section">
+      <h2>Tabel Perjam</h2>
+      <div class="table-wrapper">
+        <table id="rekapTable">
+          <thead>
+            <tr>
+              <th>Jam</th>
+              <th>Total Crossing</th>
+              <th>Rata Rata Durasi</th>
+              <th>Total Durasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Data dari JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+    </main>
+</div>
+
+<!-- ========== SYSTEM INFO PAGE (DIPISAH DARI DASHBOARD) ========== -->
+<div id="info-container"></div>
+
+<!-- ========= MODAL + NOTIFIKASI EXPORT ========= -->
+<div class="export-success" id="exportSuccess">
+    Data berhasil diexport!
+</div>
+
+<div class="modal-overlay" id="detailModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-title" id="modalTitle">Detail Informasi</div>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-grid" id="modalSummary"></div>
+        <div class="detail-section">
+            <div class="detail-section-title">Analisis Lalu Lintas Pejalan Kaki</div>
+            <ul class="detail-list" id="trafficAnalysis"></ul>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}

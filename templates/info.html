@@ -1,0 +1,210 @@
+<div class="system-info-page" id="systemInfoPage" style="display: block; padding: 2rem;">
+    {% if page_name == "index" %}
+    <button class="back-btn" onclick="showMainIndexPage()">⟵ Kembali</button>
+    {% else %}
+    <button class="back-btn" onclick="showDashboard()">⟵ Kembali</button>
+    {% endif %}
+  <div class="info-header">
+    <h1 class="info-title">Smart Pedestrian Crossing</h1>
+    <p class="info-subtitle">Deteksi dan Pemantauan Penyeberang Jalan Berbasis Kamera</p>
+  </div>
+
+  <div class="info-section">
+    <h2 class="info-section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.8.7 1.3 1.5 1.5 2.5"></path>
+    <path d="M9 18h6"></path>
+    <path d="M10 22h4"></path>
+    <path d="M12 22v-4"></path>
+  </svg>
+      Deskripsi Proyek
+    </h2>
+    <div class="info-content">
+      <p>
+        Proyek ini mengembangkan sistem penyeberangan jalan otomatis berbasis computer vision dengan memanfaatkan kamera pengawas (CCTV) dan algoritma people counting untuk meningkatkan keselamatan pejalan kaki. Sistem ini mampu mendeteksi jumlah pejalan kaki yang menunggu di sisi jalan secara real-time dan mengaktifkan lampu penyeberangan secara otomatis ketika diperlukan, sekaligus mencatat jumlah pejalan kaki yang menyeberang. Seluruh data diintegrasikan ke dalam dashboard berbasis web yang menampilkan grafik jumlah pejalan kaki, status lampu penyeberangan, serta informasi tanggal dan waktu, sehingga memudahkan proses pemantauan dan evaluasi. Ruang lingkup implementasi dibatasi pada satu titik lokasi zebra cross dengan fokus pada deteksi pejalan kaki saja, tanpa mencakup kendaraan atau kontrol lalu lintas secara keseluruhan. Dengan sistem ini, diharapkan tercipta penyeberangan jalan yang lebih aman, efisien, dan mendukung pengembangan infrastruktur Smart City.
+      </p>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2 class="info-section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      Ruang Lingkup Proyek
+    </h2>
+    <div class="info-content">
+      <ul class="info-list">
+        <li>Sistem hanya difokuskan pada area penyeberangan jalan (zebra cross) pada empat lokasi</li>
+        <li>Deteksi hanya dilakukan terhadap pejalan kaki (tidak termasuk kendaraan atau hewan)</li>
+        <li>Menggunakan kamera pengawas (tanpa sensor tambahan) sebagai input utama</li>
+        <li>Pengambilan keputusan pengaktifan lampu penyeberangan berdasarkan analisis jumlah orang yang menunggu di sisi jalan</li>
+        <li>Sistem terkoneksi dengan website (dashboard) untuk menampilkan data real-time people counting dan status lampu</li>
+        <li>Fokus sistem adalah mendukung keamanan pejalan kaki, bukan sistem lalu lintas penuh</li>
+        <li>Tidak mencakup kontrol kendaraan (seperti traffic light umum atau smart vehicle detection)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2 class="info-section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+        <polyline points="10 9 9 9 8 9"></polyline>
+      </svg>
+      Output yang Diharapkan
+    </h2>
+    <div class="output-card-grid">
+      <div class="output-card">
+        <img type="image/png" src="/static/assets/images/output(1).png" alt="Lampu penyeberangan otomatis menyala" class="output-image">
+        <p class="output-description">Lampu penyeberangan otomatis menyala saat ada orang yang hendak menyeberang</p>
+      </div>
+      <div class="output-card">
+        <img type="image/png" src="/static/assets/images/output(2).png" class="output-image">
+        <p class="output-description">Jumlah pejalan kaki yang menyeberang tercatat otomatis dan durasi penyebrangan otomatis bertambah sesuai tingkat kepadatan penyebrang</p>
+      </div>
+      <div class="output-card">
+        <img type="image/png" src="/static/assets/images/output(3).png" alt="Dashboard website menampilkan data real-time" class="output-image">
+        <p class="output-description">Dashboard website yang menampilkan data real-time (grafik, status lampu, tanggal &amp; waktu)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Section: Project Founders -->
+  <div class="info-section">
+    <h2 class="info-section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+      Pendiri Proyek
+    </h2>
+    <div class="person-grid">
+      <div class="person-card">
+        <img type="image/png" src="/static/assets/images/gisnaa.png" alt="Muhammad Al Gisna Syuban" class="person-photo">
+        <h3 class="person-name">M. Al Gisna Syuban</h3>
+        <h4 class="person-name">Smester 6 </h4>
+        <p class="person-role">Project Lead &amp; Software Engineer</p>
+      </div>
+      <div class="person-card">
+        <img type="image/png" src="/static/assets/images/indahhh.png" alt="Indah Hairunisah" class="person-photo">
+        <h3 class="person-name">Indah Hairunisah</h3>
+        <h4 class="person-name">Smester 6 </h4>
+        <p class="person-role">Backend Developer</p>
+      </div>
+      <div class="person-card">
+        <img type="image/png" src="/static/assets/images/lutpi.png" alt="Muhammad Luthfi Taufikurrahman" class="person-photo">
+        <h3 class="person-name">M. Luthfi Taufikurrahman</h3>
+        <h4 class="person-name">Smester 6 </h4>
+        <p class="person-role">Hardware &amp; IoT Specialist</p>
+      </div>
+      <div class="person-card">
+        <img type="image/png" src="/static/assets/images/arel.png" alt="Arellia Agustin" class="person-photo">
+        <h3 class="person-name">Arellia Agustin</h3>
+        <h4 class="person-name">Smester 6 </h4>
+        <p class="person-role">Research &amp; Development</p>
+      </div>
+      <div class="person-card">
+        <img type="image/png" src="/static/assets/images/najib.png" alt="Nazhif Teggar Ranov" class="person-photo">
+        <h3 class="person-name">Nazhif Teggar Ranov</h3>
+        <h4 class="person-name">Smester 6 </h4>
+        <p class="person-role">System Integrator</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2 class="info-section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+      Periode
+    </h2>
+    <div class="info-content">
+      <ul class="info-list">
+    <li>
+      <span class="icon">⏰</span> 
+      <span class="text">Waktu Pengerjaan: <strong>16 Juli 2025 - 16 September 2025</strong></span>
+    </li>
+    <li>
+      <span class="icon">💼</span> 
+      <span class="text">Kegiatan: <strong>Kerja Profesi</strong></span>
+    </li>
+    <li>
+      <span class="icon">🎓</span> 
+      <span class="text">Semester: <strong>6</strong></span>
+    </li>
+      </ul>
+    </div>
+  </div>
+  
+  <!-- New Section: Collaborations -->
+  <div class="info-section">
+    <h2 class="info-section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+      Kolaborasi
+    </h2>
+    <div class="collaboration-grid">
+      <div class="collaboration-card">
+        <h3 class="collaboration-type">Universitas/Akademisi</h3>
+        <img type="image/png" src="{{ url_for('static', filename='assets/images/upj.png') }}" alt="Lampu penyeberangan otomatis menyala" class="output-image" />
+        <p class="collaboration-name">Universitas Pembangunan Jaya</p>
+        <p class="collaboration-description">Fakultas Teknologi dan Desain Program Studi Informatika</p>
+      </div>
+      <div class="collaboration-card">
+        <h3 class="collaboration-type">Perusahaan/Praktisi</h3>
+        <img type="image/png" src="{{ url_for('static', filename='assets/images/marktel.png') }}" alt="Lampu penyeberangan otomatis menyala" class="output-image" />
+        <p class="collaboration-name">PT. Manunggaling Rizky Karyatama Telnics (MarkTel)</p>
+        <p class="collaboration-description">Research & Development</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Section: Supervisors & External Coordinators -->
+  <div class="info-section">
+    <h2 class="info-section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+      Pembimbing Kerja Profesi & Koordinator Proyek
+    </h2>
+    <div class="person-grid">
+      <div class="person-card">
+        <h3 class="person-name">Suwastika Eka Putra</h3>
+        <p class="person-role">Pembimbing Eksternal (PT. MarkTel)</p>
+      </div>
+      <div class="person-card">
+        <h3 class="person-name">Pak Novi</h3>
+        <p class="person-role">Pembimbing Eksternal II (PT. MarkTel)</p>
+      </div>
+      <div class="person-card">
+        <h3 class="person-name">Riny Nurhajati, S.T., M.T.I.</h3>
+        <p class="person-role">Pembimbing Kerja Profesi</p>
+      </div>
+      <div class="person-card">
+        <h3 class="person-name">Suwastika Eka Putra</h3>
+        <p class="person-role">Pembimbing Eksternal (PT. MarkTel)</p>
+      </div>
+      <div class="person-card">
+        <h3 class="person-name">Pak Novi</h3>
+        <p class="person-role">Pembimbing Eksternal II (PT. MarkTel)</p>
+      </div>
+    </div>
+    </div>
+</div>
+</div>

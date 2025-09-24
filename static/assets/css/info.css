@@ -1,0 +1,370 @@
+/* System Info Page */
+.system-info-page {
+  display: none; /* Hidden by default, controlled by JS */
+  padding: 2rem;
+  width: 100%; /* Max width 100% */
+  box-sizing: border-box; /* Include padding in width */
+}
+
+.system-info-page.active {
+  display: block;
+}
+
+.info-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: var(--surface-color);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.info-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.info-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.info-section {
+  background: var(--surface-color);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.info-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.info-section-title svg {
+  width: 24px;
+  height: 24px;
+  color: var(--primary-color);
+}
+
+.info-content {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 0.75rem;
+}
+
+.info-list {
+  list-style: none;
+  margin: 1rem 0;
+}
+
+.info-list li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.info-list li::before {
+  content: '•';
+  color: var(--primary-color);
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.back-btn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.back-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.back-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Output Cards */
+.output-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.output-card {
+  background: var(--background-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.output-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
+}
+
+.output-image {
+  width: 100%;
+  max-width: 200px; /* Adjust as needed */
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.output-description {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Project Founders, Collaborations, Supervisors */
+.person-grid,
+.collaboration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.person-card,
+.collaboration-card {
+  background: var(--background-color);
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.person-card:hover,
+.collaboration-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
+}
+
+/* Specific styles for Person Cards (Founders & Supervisors) */
+.person-card {
+  align-items: center;
+  text-align: center;
+  padding: 1rem 0.5rem; /* More padding for profile cards */
+  position: relative;
+  overflow: hidden; /* For animation */
+}
+
+.person-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px; /* Top border accent */
+  background: var(--primary-color);
+  transition: all 0.3s ease-out;
+  transform: translateY(-100%);
+}
+
+.person-card:hover::before {
+  transform: translateY(0);
+}
+
+.person-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+  border: 4px solid var(--primary-color);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease-out, border-color 0.3s ease-out;
+}
+
+.person-card:hover .person-photo {
+  transform: scale(1.05);
+  border-color: var(--primary-light);
+}
+
+.person-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem; /* Reduced margin */
+}
+
+.person-role {
+  font-size: 0.60rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Collaboration Cards */
+.collaboration-card {
+  padding: 1rem;
+}
+
+.collaboration-type {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.collaboration-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.25rem;
+}
+
+.collaboration-description {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .system-info-page {
+    padding: 1.5rem;
+  }
+
+  .info-title {
+    font-size: 1rem;
+  }
+
+  .info-subtitle {
+    font-size: 0.75rem;
+  }
+
+  .info-section {
+    padding: 1rem;
+  }
+
+  .info-section-title {
+    font-size: 1rem;
+  }
+
+  .output-card-grid,
+  .person-grid,
+  .collaboration-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .system-info-page {
+    padding: 1rem;
+  }
+
+  .info-header {
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .info-title {
+    font-size: 1rem;
+  }
+
+  .info-subtitle {
+    font-size: 0.75rem;
+  }
+
+  .info-section {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .info-section-title {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .info-content,
+  .info-list li,
+  .person-role,
+  .collaboration-description {
+    font-size: 0.75rem;
+  }
+
+  .output-card-grid,
+  .person-grid,
+  .collaboration-grid {
+    grid-template-columns: 1fr; /* Stack cards on small screens */
+    gap: 1rem;
+  }
+
+  .output-card,
+  .person-card,
+  .collaboration-card {
+    padding: 1.25rem;
+  }
+
+  .person-name,
+  .collaboration-name {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .system-info-page {
+    padding: 0.75rem;
+  }
+
+  .info-header {
+    padding: 1rem;
+  }
+
+  .info-title {
+    font-size: 1rem;
+  }
+
+  .info-section-title {
+    font-size: 1rem;
+  }
+
+  .back-btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+}

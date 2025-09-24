@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Lokasi Pemantauan{% endblock %}
+
+{% block content %}
+<main class="main-content">
+
+  <!-- Halaman Utama Index -->
+  <div id="mainIndexPage" style="display: block;">
+    <div class="stats-grid2">
+
+      <!-- Jumlah Lokasi -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-title">Jumlah Lokasi</span>
+          <div class="stat-icon red">
+            <svg viewBox="0 0 24 24" fill="none" stroke="blue"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+        </div>
+        <div class="stat-value" id="indexJumlahLokasi">-</div>
+      </div>
+
+      <!-- Jumlah Kamera -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-title">Jumlah Kamera</span>
+          <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Body kamera -->
+              <rect x="3" y="7" width="18" height="14" rx="2" ry="2"></rect>
+              <!-- Lensa -->
+              <circle cx="12" cy="14" r="4"></circle>
+              <!-- Viewfinder di atas -->
+              <path d="M8 7l1-2h6l1 2"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="stat-value" id="indexJumlahKamera">-</div>
+      </div>
+
+      <!-- Lokasi Terpadat -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-title">Lokasi Terpadat</span>
+          <div class="stat-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+        </div>
+        <div class="stat-value" id="indexLokasiTerpadat">-</div>
+      </div>
+
+      <!-- Lokasi Tidak Terpadat -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-title">Lokasi Tidak Terpadat</span>
+          <div class="stat-icon orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 
+                       2 6.477 2 12s4.477 10 10 10z"></path>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="stat-value" id="indexLokasiTidakTerpadat">-</div>
+      </div>
+
+    </div>
+
+
+    <div class="grid-container">
+      <!-- kartu lokasi -->
+      <div class="card" id="card-MetroIndahMall">
+        <h3>Metro Indah Mall<span class="lokasi-error"></span></h3>
+        <img src="{{ url_for('static', filename='assets/images/mim.png') }}" alt="Metro Indah Mall" />
+        <a href="{{ url_for('dashboard', lokasi='Metro Indah Mall') }}" class="btn">Dasbor Pemantauan</a>
+      </div>
+      <div class="card" id="card-Braga">
+        <h3>Braga<span class="lokasi-error"></span></h3>
+        <img src="{{ url_for('static', filename='assets/images/braga.png') }}" alt="Braga" />
+        <a href="{{ url_for('dashboard', lokasi='Braga') }}" class="btn">Dasbor Pemantauan</a>
+      </div>
+      <div class="card" id="card-Kawaluyaan">
+        <h3>Kawaluyaan<span class="lokasi-error"></span></h3>
+        <img src="{{ url_for('static', filename='assets/images/braga.png') }}" alt="Kawaluyaan" />
+        <a href="{{ url_for('dashboard', lokasi='Kawaluyaan') }}" class="btn">Dasbor Pemantauan</a>
+      </div>
+      <div class="card" id="card-Dago">
+        <h3>Dago<span class="lokasi-error"></span></h3>
+        <img src="{{ url_for('static', filename='assets/images/braga.png') }}" alt="Dago" />
+        <a href="{{ url_for('dashboard', lokasi='Dago') }}" class="btn">Dasbor Pemantauan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Halaman System Info -->
+    <div id="info-container"></div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/index.js') }}" defer></script><script src="{{ url_for('static', filename='assets/js/script.js') }}"></script>
+
+{% endblock %}
